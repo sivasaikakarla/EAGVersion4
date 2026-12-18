@@ -1,0 +1,7 @@
+# DevLens AI — local-first MVP
+Load this directory via chrome://extensions > Developer mode > Load unpacked. Open DevTools, select DevLens, reload your test page. No npm installation or API key required.
+
+Features: live network metadata, console warnings/errors after instrumentation, storage metadata, resource timing, local diagnostic rules, API discovery and inferred OpenAPI export, session comparison, sanitized cURL and JSON export. The AI Agent tab is a deterministic diagnostic engine, not an LLM. No external transmission, request replay, fault injection, persistent database, backend, or IDE integration is implemented. Sessions are in memory (2,000 events). Network collection begins when the panel loads. Console instrumentation is best effort, main frame only, and modifies console methods until navigation. Pause stops collection but the page hook remains installed. Response bodies are deliberately not captured. OpenAPI is an approximation, not a validated contract, and may combine paths from different origins. Redaction is best effort; URLs and console messages may still contain sensitive data. Use only on authorized test sites and review exports before sharing.
+
+## Testing
+Run `node --check panel.js` and `node --check engine.js`. For browser smoke testing, serve demo.html using `python3 -m http.server 8000`, open http://localhost:8000/demo.html, open DevLens, then click the demo buttons. Browser execution has not been verified in the build environment.
