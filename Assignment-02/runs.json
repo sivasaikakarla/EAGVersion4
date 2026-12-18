@@ -1,0 +1,182 @@
+[
+  {
+    "model": "llama3:latest",
+    "request": {
+      "status": 401,
+      "duration": 90,
+      "expected": "authentication"
+    },
+    "errors": [],
+    "reply": {
+      "category": "authentication",
+      "diagnosis": "Invalid or missing authentication credentials",
+      "nextStep": "Verify user credentials and retry the request"
+    },
+    "ms": 24171
+  },
+  {
+    "model": "llama3:latest",
+    "request": {
+      "status": 429,
+      "duration": 105,
+      "expected": "rate_limit"
+    },
+    "errors": [],
+    "reply": {
+      "category": "rate_limit",
+      "diagnosis": "The request was throttled due to excessive requests, resulting in a 429 Too Many Requests status code. The latency of 105 ms suggests that the server is intentionally delaying the response to enforce rate limiting.",
+      "nextStep": "Check the application's request frequency and consider implementing client-side rate limiting or caching to reduce the number of requests."
+    },
+    "ms": 25632
+  },
+  {
+    "model": "llama3:latest",
+    "request": {
+      "status": 503,
+      "duration": 345,
+      "expected": "server_error"
+    },
+    "errors": [],
+    "reply": {
+      "category": "server_error",
+      "diagnosis": "The server is experiencing high latency, likely due to a resource-intensive operation or a misconfigured load balancer. The 503 status code indicates that the server is temporarily unavailable, which may be caused by the high latency.",
+      "nextStep": "Investigate system logs and performance metrics to identify the root cause of the high latency and optimize the server configuration accordingly."
+    },
+    "ms": 28988
+  },
+  {
+    "model": "llama3:latest",
+    "request": {
+      "status": 404,
+      "duration": 62,
+      "expected": "not_found"
+    },
+    "errors": [],
+    "reply": {
+      "category": "not_found",
+      "diagnosis": "The request was not found on the server, likely due to a misconfigured URL or incorrect resource path. The 62 ms latency suggests that the request was processed quickly, but the server still returned a 404 error.",
+      "nextStep": "Verify the URL and resource path against the expected values to ensure they match."
+    },
+    "ms": 36497
+  },
+  {
+    "model": "llama3:latest",
+    "request": {
+      "status": 200,
+      "duration": 3100,
+      "expected": "slow"
+    },
+    "errors": [],
+    "reply": {
+      "category": "slow",
+      "diagnosis": "The request took 3100 ms to complete, which is significantly slower than average. This could be due to various factors such as high server load, network congestion, or inefficient database queries.",
+      "nextStep": "Investigate the server logs and performance metrics to identify the root cause of the slow response time."
+    },
+    "ms": 38795
+  },
+  {
+    "model": "llama3:latest",
+    "request": {
+      "status": 200,
+      "duration": 85,
+      "expected": "healthy"
+    },
+    "errors": [],
+    "reply": {
+      "category": "healthy",
+      "diagnosis": "The request was successful with a latency of 85 ms, indicating a healthy and responsive server.",
+      "nextStep": "Monitor the server's performance to ensure it remains healthy and consider implementing load balancing or caching mechanisms if necessary."
+    },
+    "ms": 30351
+  },
+  {
+    "model": "gemma:2b",
+    "request": {
+      "status": 401,
+      "duration": 90,
+      "expected": "authentication"
+    },
+    "errors": [],
+    "reply": {
+      "category": "authentication",
+      "diagnosis": "Invalid credentials provided",
+      "nextStep": "Try again with valid credentials"
+    },
+    "ms": 13553
+  },
+  {
+    "model": "gemma:2b",
+    "request": {
+      "status": 429,
+      "duration": 105,
+      "expected": "rate_limit"
+    },
+    "errors": [],
+    "reply": {
+      "category": "rate_limit",
+      "diagnosis": "Rate limit exceeded",
+      "nextStep": "Increase the number of requests you can make within a given timeframe."
+    },
+    "ms": 10103
+  },
+  {
+    "model": "gemma:2b",
+    "request": {
+      "status": 503,
+      "duration": 345,
+      "expected": "server_error"
+    },
+    "errors": [],
+    "reply": {
+      "category": "server_error",
+      "diagnosis": "Internal Server Error",
+      "nextStep": "Restart the server"
+    },
+    "ms": 8719
+  },
+  {
+    "model": "gemma:2b",
+    "request": {
+      "status": 404,
+      "duration": 62,
+      "expected": "not_found"
+    },
+    "errors": [],
+    "reply": {
+      "category": "not_found",
+      "diagnosis": "Resource not found",
+      "nextStep": "Not applicable"
+    },
+    "ms": 9777
+  },
+  {
+    "model": "gemma:2b",
+    "request": {
+      "status": 200,
+      "duration": 3100,
+      "expected": "slow"
+    },
+    "errors": [],
+    "reply": {
+      "category": "rate_limit",
+      "diagnosis": "Excessive rate of requests exceeding the allowed limit.",
+      "nextStep": "Increase the number of requests allowed per second."
+    },
+    "ms": 10681
+  },
+  {
+    "model": "gemma:2b",
+    "request": {
+      "status": 200,
+      "duration": 85,
+      "expected": "healthy"
+    },
+    "errors": [],
+    "reply": {
+      "category": "rate_limit",
+      "diagnosis": "Excessive number of requests within a short period.",
+      "nextStep": "Implement rate limiting logic to prevent abuse."
+    },
+    "ms": 11535
+  }
+]
