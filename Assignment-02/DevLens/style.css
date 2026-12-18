@@ -1,0 +1,185 @@
+:root {
+  color-scheme: dark;
+  font: 14px system-ui;
+  background: #10141c;
+  color: #e2e8f0;
+}
+body {
+  margin: 0;
+}
+header,
+nav,
+main {
+  padding: 16px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #303644;
+}
+h1 {
+  margin: 0 auto 0 0;
+}
+small {
+  color: #a5b4fc;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: #202838;
+  border: 1px solid #414b60;
+  border-radius: 6px;
+  padding: 8px;
+}
+button {
+  cursor: pointer;
+}
+button:hover,
+.active {
+  background: #414b80;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#metrics {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.metric,
+article {
+  background: #1b2230;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.metric {
+  flex: 1;
+  min-width: 100px;
+}
+.metric b {
+  display: block;
+  font-size: 24px;
+}
+#controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #303644;
+  overflow-wrap: anywhere;
+}
+tr[data-id] {
+  cursor: pointer;
+}
+tr[data-id]:hover {
+  background: #252d40;
+}
+.bad {
+  color: #f87171;
+}
+.good {
+  color: #4ade80;
+}
+textarea {
+  width: 95%;
+  min-height: 100px;
+}
+label {
+  display: block;
+  margin: 10px 0;
+}
+p {
+  line-height: 1.5;
+}
+#agent {
+  max-width: 920px;
+  margin: 3vh auto;
+  padding: clamp(10px, 3vw, 32px);
+}
+.eyebrow,
+#phase,
+summary {
+  color: #a5b4fc;
+  font: 600 13px monospace;
+  letter-spacing: 0.06em;
+}
+#agent h2 {
+  font-size: 30px;
+  margin: 12px 0 0;
+}
+#agent p,
+.fields label {
+  color: #afbed3;
+}
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin: 28px 0;
+}
+.fields label {
+  flex: 1;
+  margin: 0;
+  min-width: 180px;
+}
+.fields input,
+.fields select,
+#run {
+  height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  margin-top: 8px;
+}
+#run {
+  background: #b8c2ff;
+  color: #12172a;
+  font-weight: 700;
+  width: auto;
+  padding: 0 18px;
+}
+#run:disabled {
+  opacity: 0.55;
+}
+#agent article {
+  padding: 22px;
+  border: 1px solid #374459;
+  margin-bottom: 22px;
+}
+#phase.good {
+  color: #66e2bc;
+}
+#phase.bad {
+  color: #ff9494;
+}
+#agent pre {
+  font: 16px/1.7 monospace;
+  min-height: 140px;
+  white-space: pre-wrap;
+}
+summary {
+  cursor: pointer;
+}
+
+[hidden] { display: none !important; }
