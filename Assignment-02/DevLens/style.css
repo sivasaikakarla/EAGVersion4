@@ -182,4 +182,31 @@ summary {
   cursor: pointer;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
+tr.chosen,
+tr.chosen:hover {
+  background: #303e59;
+  box-shadow: inset 3px 0 #b8c2ff;
+}
+button.primary {
+  background: #b8c2ff;
+  color: #12172a;
+  font-weight: 700;
+}
+#source {
+  overflow-wrap: anywhere;
+  font: 14px monospace;
+  color: #82dfd1;
+}
+#agent {
+  margin: 0 auto;
+  padding: 12px;
+}
+#agent .fields {
+  margin: 18px 0;
+}
+#agent pre {
+  min-height: 85px;
+}
