@@ -1,8 +1,12 @@
 # Session 2 · DevLens AI
 
-[Benchmark table](RESULTS.md) · [Recorded responses](runs.json) · [Extension](DevLens/)
+[Watch the walkthrough](https://youtu.be/Q9LKBQoOfbw) · [Jump to request selection](https://youtu.be/Q9LKBQoOfbw?t=55) · [Benchmark table](RESULTS.md) · [Recorded responses](runs.json) · [Extension](DevLens/)
 
 DevLens adds a streaming HTTP diagnosis to the original DevTools panel. It still collects network events locally and keeps the rule-based Overview. The AI Agent tab sends a request only when you click **Analyze request**.
+
+## Analyze one failed request
+
+Open **DevTools → DevLens** before reproducing the issue. In DevLens **Network**, type a status such as `404` or a URL fragment and press Enter. Click the matching row, check its method and URL, then click **Analyze this request →**. AI Agent keeps that request selected by its unique ID. Confirm the displayed path, choose a model and click **Analyze request**. The URL stays local. After making a fix, repeat the original action and verify the new status in Network.
 
 ## Try Gemini Flash
 
