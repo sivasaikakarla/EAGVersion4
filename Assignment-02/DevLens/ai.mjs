@@ -49,7 +49,15 @@ export async function stream({ model, key, prompt, signal }, emit) {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
-          responseJsonSchema: schema,
+          // Gemini uses a subset of JSON Schema. Enforce nonempty strings locally.
+          responseJsonSchema: {
+            ...schema,
+            properties: {
+              category: schema.properties.category,
+              diagnosis: { type: "string" },
+              nextStep: { type: "string" },
+            },
+          },
         },
       }
     : {
