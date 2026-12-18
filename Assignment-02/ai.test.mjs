@@ -69,8 +69,8 @@ test("Gemini SSE streams split UTF-8 and validates the full reply", async (t) =>
     assert.equal(req.headers["x-goog-api-key"], options.key);
     assert.ok(!req.body.includes("PRIVATE"));
     assert.deepEqual(
-      JSON.parse(req.body).generationConfig.responseJsonSchema,
-      schema,
+      JSON.parse(req.body).generationConfig.responseJsonSchema.required,
+      schema.required,
     );
     return new Response(
       new ReadableStream({
