@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "DevLens AI",
+  "version": "2.0.0",
+  "description": "Diagnose HTTP requests with streamed, validated model replies.",
+  "devtools_page": "devtools.html",
+  "options_page": "lab.html",
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://127.0.0.1/*"
+  ]
+}
