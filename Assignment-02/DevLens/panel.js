@@ -88,7 +88,13 @@ globalThis.liveMetrics = () =>
     .filter((e) => e.type === "network")
     .slice(-30)
     .reverse()
-    .map(({ status, duration }) => ({ status, duration }));
+    .map(({ id, method, url, status, duration }) => ({
+      id,
+      method,
+      url,
+      status,
+      duration,
+    }));
 function render() {
   $("agent").hidden = tab !== "AI Agent";
   if (tab === "AI Agent") globalThis.refreshMetrics?.();
@@ -160,6 +166,8 @@ function render() {
       .reverse()) {
       let r = el("tr", undefined, table);
       r.dataset.id = e.id;
+      if (e.id === selected) r.className = "chosen";
+      if (e.status >= 400 || e.status === 0) r.classList.add("bad");
       r.onclick = () => {
         selected = e.id;
         render();
@@ -169,6 +177,13 @@ function render() {
     }
     let e = net.find((x) => x.id === selected);
     if (e) {
+      const analyzeButton = button("Analyze this request →", () => {
+        tab = "AI Agent";
+        render();
+        globalThis.selectRequest(e);
+      });
+      analyzeButton.className = "primary";
+      analyzeButton.disabled = $("run")?.disabled ?? true;
       el("h2", "Selected request", view);
       pre(e);
       button("Copy sanitized cURL", () =>
@@ -231,6 +246,7 @@ $("pause").onclick = () => {
 };
 $("clear").onclick = () => {
   events = [];
+  globalThis.clearRequest?.();
   selected = null;
   render();
 };
